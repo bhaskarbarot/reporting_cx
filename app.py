@@ -490,20 +490,17 @@ def send_approval_confirmation(user_email):
     gmail_pass = s.get('gmail_app_password', '')
     html = """
 <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;">
-  <h2 style="color:#10b981;">🎉 અરજી મંજૂર થઈ ગઈ</h2>
-  <p>પ્રિય અરજદાર,</p>
-  <p>અભિનંદન! 🎉</p>
-  <p>આપ ખરેખર નસીબદાર છો કે માનનીય ભાસ્કર બારોટ સાહેબશ્રીએ આપને આ એપ્લિકેશન વાપરવા લાયક ગણ્યા છે અને આપની અરજી મંજૂર કરી છે.</p>
-  <p>હવે આપ આ એપ્લિકેશનનો ઉપયોગ કરી શકો છો.</p>
-  <p>સાહેબશ્રીએ આપ પર જે વિશ્વાસ મૂક્યો છે, તેની કદર કરશો અને એપ્લિકેશનનો જવાબદારીપૂર્વક ઉપયોગ કરશો.</p>
-  <p>સાહેબશ્રીનો હૃદયપૂર્વક આભાર માનશો. 🙏</p>
+  <h2 style="color:#10b981;">✅ Access Approved</h2>
+  <p>Hello,</p>
+  <p>Your access to the <strong>Daily Update Generator</strong> has been approved.</p>
+  <p>You can now log in with your email and the OTP sent to you.</p>
   <br>
-  <p>શુભેચ્છાઓ,<br><strong>ટીમ</strong></p>
+  <p>Regards,<br><strong>Team</strong></p>
 </div>"""
     if gmail_user and gmail_pass:
         try:
             _send_raw_email(gmail_user, gmail_pass, user_email,
-                            '🎉 Daily Update App — Access Approved', html)
+                            'Daily Update App — Access Approved', html)
             print(f"✅ Approval confirmation sent to {user_email}")
             return
         except Exception as e:
