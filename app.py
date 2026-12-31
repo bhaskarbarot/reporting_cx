@@ -1131,10 +1131,6 @@ def index():
         return redirect('/setup')
     return render_template('index.html', user_email=get_current_user())
 
-@app.route('/favicon.ico')
-def favicon():
-    return app.send_static_file('favicon.ico')
-
 @app.route('/login')
 def login_page():
     if session.get('user_email'):
